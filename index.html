@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המדריך למדריך – מחוז דרום</title>
+<style>
+:root{
+  --navy:#082f66;
+  --blue:#1769b0;
+  --light:#f6f9fd;
+  --card:#ffffff;
+  --text:#102b4e;
+  --muted:#68788d;
+  --line:#dce7f2;
+  --orange:#ff7a1a;
+  --orange-soft:#fff4e8;
+  --green-soft:#eef9f2;
+  --purple-soft:#f5effd;
+  --yellow-soft:#fff9e7;
+  --pink-soft:#fff0f0;
+  --blue-soft:#edf6ff;
+  --shadow:0 10px 28px rgba(8,47,102,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,"Segoe UI",sans-serif;background:var(--light);color:var(--text);direction:rtl}
+a{color:inherit}
+header{
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:18px 0 12px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.header-inner{width:min(1180px,94%);margin:auto;display:grid;grid-template-columns:220px 1fr 300px;gap:24px;align-items:center}
+.logo{width:210px;max-height:95px;object-fit:contain;object-position:right center}
+.title{text-align:center}
+.title h1{margin:0;font-size:clamp(28px,4vw,48px);color:var(--navy);font-weight:800}
+.title h2{margin:3px 0 0;color:var(--blue);font-size:clamp(24px,3vw,38px)}
+.title p{margin:7px 0 0;font-size:18px}
+.searchbox{display:flex;align-items:center;gap:10px;border:1px solid #b9cce0;border-radius:16px;padding:10px 14px;background:#fff}
+.searchbox input{border:0;outline:0;width:100%;font-size:16px;direction:rtl;background:transparent}
+main{width:min(1180px,94%);margin:24px auto 40px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.75fr;gap:20px}
+.hero-card,.journey{border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow)}
+.hero-card{background:linear-gradient(145deg,#082f66,#0d4d94);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:center;min-height:275px;position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;left:-40px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-card h3{font-size:38px;margin:0 0 12px;line-height:1.15}
+.hero-card p{font-size:18px;line-height:1.7;margin:0 0 20px;max-width:430px}
+.cta{align-self:flex-start;background:var(--orange);border:none;color:#fff;border-radius:14px;padding:13px 20px;font-size:17px;font-weight:700;cursor:pointer}
+.journey{padding:22px}
+.journey h3{margin:0 0 18px;font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:start}
+.step{text-align:center;position:relative}
+.step .bubble{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:31px;border:1px solid #cfe0f1}
+.step:nth-child(1) .bubble{background:var(--blue-soft)}
+.step:nth-child(2) .bubble{background:var(--green-soft)}
+.step:nth-child(3) .bubble{background:var(--yellow-soft)}
+.step:nth-child(4) .bubble{background:var(--purple-soft)}
+.step:nth-child(5) .bubble{background:#eaf9fa}
+.step strong{display:block;font-size:16px;margin-bottom:5px}
+.step small{display:block;color:var(--muted);line-height:1.4}
+.step .warn{color:#d63333;font-weight:700}
+.section-title{margin:30px 0 14px;font-size:25px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{border:1px solid var(--line);border-radius:19px;padding:18px;min-height:185px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;background:#fff}
+.card:hover{transform:translateY(-3px)}
+.card:nth-child(1){background:var(--blue-soft)}
+.card:nth-child(2){background:var(--green-soft)}
+.card:nth-child(3){background:var(--yellow-soft)}
+.card:nth-child(4){background:var(--purple-soft)}
+.card:nth-child(5){background:var(--pink-soft)}
+.card:nth-child(6){background:#eef9fb}
+.card:nth-child(7){background:#f7f0ff}
+.card:nth-child(8){background:#f2f6fb}
+.icon{font-size:34px;margin-bottom:12px}
+.card h4{margin:0 0 8px;font-size:20px}
+.card p{margin:0;color:#41556d;line-height:1.55;font-size:14px}
+.info-banner{margin-top:20px;border:1px solid #bcd8f4;background:#edf6ff;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.info-banner .i{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.info-banner p{margin:0;line-height:1.65}
+.panel{display:none;margin-top:24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow);padding:26px}
+.panel.active{display:block}
+.panel h2{margin-top:0;color:var(--navy)}
+.panel h3{color:var(--blue);margin-top:24px}
+.panel p,.panel li{line-height:1.75}
+.panel ul{padding-right:22px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;background:#fff}
+th,td{border:1px solid var(--line);padding:12px;vertical-align:top;text-align:right}
+th{background:#edf5fc;color:var(--navy)}
+.notice{background:var(--orange-soft);border:1px solid #ffd1a8;border-radius:14px;padding:14px 16px;margin:14px 0}
+.good{background:#eff9f2;border:1px solid #cae8d2}
+.source{color:var(--muted);font-size:13px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.close{border:0;border-radius:12px;background:var(--navy);color:#fff;padding:10px 16px;font-size:15px;cursor:pointer}
+footer{background:var(--navy);color:white;margin-top:38px;padding:24px 0}
+.footer-inner{width:min(1180px,94%);margin:auto;display:flex;justify-content:space-between;gap:30px;align-items:center;flex-wrap:wrap}
+.footer-name{font-weight:700;font-size:17px}
+.footer-mail a{color:#fff;text-decoration:none}
+.footer-mail a:hover{text-decoration:underline}
+@media(max-width:950px){
+  .header-inner{grid-template-columns:160px 1fr}
+  .searchbox{grid-column:1/-1}
+  .logo{width:155px}
+  .hero-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  header{position:static}
+  .header-inner{display:block;text-align:center}
+  .logo{display:block;margin:0 auto 10px;width:180px}
+  .searchbox{margin-top:14px}
+  .title p{font-size:16px}
+  .hero-card h3{font-size:31px}
+  .steps{grid-template-columns:1fr;gap:14px}
+  .step{text-align:right;display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:center}
+  .step .bubble{width:62px;height:62px;margin:0}
+  .cards{grid-template-columns:1fr}
+}
+
+    .holiday-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:12px;
+      margin:16px 0 8px;
+    }
+    .holiday-card{
+      background:#f8fbfe;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px 12px;
+      text-align:center;
+      min-height:105px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .holiday-card .holiday-icon{
+      width:38px;height:38px;border-radius:50%;
+      background:#fff4e8;
+      display:grid;place-items:center;
+      font-size:20px;
+    }
+    .holiday-card strong{font-size:16px}
+    .source-box{
+      background:#f8fbfe;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      margin:16px 0;
+    }
+    .source-frame{
+      width:100%;
+      height:620px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+    }
+    @media(max-width:700px){
+      .source-frame{height:480px}
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img class="logo" src="logo.png" alt="לוגו מחוז דרום – משרד החינוך">
+    <div class="title">
+      <h1>המדריך למדריך</h1>
+      <h2>מחוז דרום</h2>
+      <p>כל המידע החשוב למדריכים במקום אחד</p>
+    </div>
+    <div class="searchbox">
+      <span>🔎</span>
+      <input id="search" placeholder="חיפוש מידע..." oninput="filterCards()">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-grid">
+    <div class="hero-card">
+      <h3>אני מדריך – איך מתחילים?</h3>
+      <p>המסלול המרכזי מרגע הבחירה להדרכה ועד תחילת העבודה בפועל.</p>
+      <button class="cta" onclick="openPanel('start')">להתחלה ←</button>
+    </div>
+
+    <div class="journey">
+      <h3>המסלול שלך להדרכה</h3>
+      <div class="steps">
+        <div class="step"><div class="bubble">1</div><div><strong>תנאי סף</strong><small>בדיקת עמידה בדרישות</small></div></div>
+        <div class="step"><div class="bubble">2</div><div><strong>שאלון מועמד</strong><small>מילוי שאלון והעלאת מסמכים</small></div></div>
+        <div class="step"><div class="bubble">3</div><div><strong>אישורים</strong><small>אישור הממונה והגורמים הנדרשים</small></div></div>
+        <div class="step"><div class="bubble">4</div><div><strong>כתב מינוי</strong><small class="warn">אין להתחיל בעבודה לפני קבלתו</small></div></div>
+        <div class="step"><div class="bubble">5</div><div><strong>תחילת עבודה</strong><small>עבודה בהתאם לכתב המינוי</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <h3 class="section-title">נושאים מרכזיים</h3>
+  <section class="cards" id="cards">
+<article class="card" data-search="שאלון מועמד מסמכים עבודה פרטית מכללה" onclick="openPanel('questionnaire')"><div class="icon">📝</div><h4>שאלון מועמד</h4><p>מה חייבים לדווח ואילו מסמכים מצרפים.</p></article>
+<article class="card" data-search="יום הדרכה היקף מוסדי מחוזי ארצי פיצול שינוי" onclick="openPanel('day')"><div class="icon">🗓️</div><h4>יום ההדרכה</h4><p>סוגי הדרכה, היקפים, פיצול יום ושינוי יום הדרכה.</p></article>
+<article class="card" data-search="פיצול שינוי יום אזור כתב מינוי" onclick="openPanel('changes')"><div class="icon">🔀</div><h4>פיצול / שינוי יום</h4><p>מה מותר, מה דורש אישור ומתי נדרש כתב מינוי חדש.</p></article>
+<article class="card" data-search="דוח חודשי דיווח פורטל משכית היעדרויות פעילות" onclick="openPanel('report')"><div class="icon">📊</div><h4>דוח חודשי</h4><p>דיווח פעילות, היעדרויות, נסיעות ואישור הממונה.</p></article>
+<article class="card" data-search="נסיעות אשל מרחק שעות זכאות" onclick="openPanel('travel')"><div class="icon">🚗</div><h4>נסיעות ואש״ל</h4><p>כללי הזכאות והדיווח במערכת הדיגיטלית.</p></article>
+<article class="card" data-search="חופשות 26 10 חגים אוגוסט" onclick="openPanel('vacation')"><div class="icon">🌴</div><h4>חופשות</h4><p>חופשה שנתית, חופשות בחגים וכללי ניצול עד סוף אוגוסט.</p></article>
+<article class="card" data-search="פיתוח מקצועי השתלמות 224 60 30 שעות" onclick="openPanel('training')"><div class="icon">🎓</div><h4>פיתוח מקצועי</h4><p>חובות השתלמות למדריכים חדשים ולמדריכים ותיקים.</p></article>
+<article class="card" data-search="שאלות נפוצות מנהל סגן שבתון חל״ת גמלאי" onclick="openPanel('faq')"><div class="icon">❓</div><h4>שאלות נפוצות</h4><p>תשובות קצרות לנושאים שחוזרים שוב ושוב.</p></article>
+  </section>
+
+  <div class="info-banner">
+    <div class="i">i</div>
+    <p><strong>חשוב לזכור:</strong> תפקיד ההדרכה הוא מינוי זמני לשנת לימודים אחת. בכל שנה נדרש כתב מינוי חדש, ואין להתחיל בעבודת הדרכה לפני קבלת כתב מינוי תקף.</p>
+  </div>
+
+  <section id="start" class="panel">
+    <h2>אני מדריך – איך מתחילים?</h2>
+    <h3>1. בודקים תנאי סף</h3>
+    <p>בשנת תשפ״ז תנאי הסף המחייבים למדריך מרכז ארצי/מחוזי ולמדריך מוסדי כוללים תואר ראשון ממוסד מוכר, 4 שנות הוראה מלאות בפועל, תעודת הוראה או רישיון הוראה/עיסוק בהוראה, וחובת הוראה בהיקף של לפחות שליש משרה.</p>
+    <div class="notice"><strong>לקראת תשפ״ח:</strong> החוזר קובע כי החל מתשפ״ח תנאי הסף יוחמרו ויכללו, בין היתר, תואר שני, 5 שנות ותק בהוראה והכשרה טרום־תפקידית.</div>
+    <h3>2. ממלאים שאלון מועמד</h3>
+    <p>השאלון ממולא לפני הכניסה לתפקיד. מדריך חדש נדרש לצרף גם אישור נתוני העסקה מתחום כוח אדם במחוז וכן טפסים נדרשים נוספים. עבודה נוספת, עבודה בבעלות/מוסד מוכש״ר, עבודה במכללה או באוניברסיטה ושינויים בימי ההדרכה מחייבים דיווח בהתאם להנחיות.</p>
+    <h3>3. ממתינים לאישורים</h3>
+    <p>השאלון והמסמכים עוברים לבדיקת הגורמים המוסמכים וליחידת ההדרכה.</p>
+    <h3>4. מקבלים כתב מינוי</h3>
+    <div class="notice"><strong>אין להתחיל לעבוד בהדרכה לפני קבלת כתב המינוי.</strong></div>
+    <h3>5. מתחילים לעבוד בהתאם לכתב המינוי</h3>
+    <p>יום ההדרכה, היקף ההדרכה ואזור ההדרכה צריכים להתאים למינוי שאושר. שינוי קבוע מחייב טיפול מול יחידת ההדרכה ולעיתים הנפקת כתב מינוי חדש.</p>
+    <div class="source">מקור: חוזר היערכות – מערך ההדרכה לשנה״ל תשפ״ז, משרד החינוך.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="day" class="panel">
+    <h2>יום הדרכה</h2>
+
+    <div class="table-wrap"><table>
+      <tr><th>היקף</th><th>אחוז משרה בהדרכה</th><th>שעות הדרכה</th></tr>
+      <tr><td>חצי יום</td><td>8.33%</td><td>3.5 שעות</td></tr>
+      <tr><td>יום אחד</td><td>16.67%</td><td>7 שעות</td></tr>
+      <tr><td>2 ימים</td><td>33.33%</td><td>7 שעות ליום</td></tr>
+      <tr><td>3 ימים</td><td>50%</td><td>7 שעות ליום</td></tr>
+      <tr><td>4 ימים</td><td>66.67%</td><td>7 שעות ליום</td></tr>
+    </table></div>
+
+    <h3>השלמת שעות הוראה – אופק חדש</h3>
+    <p>לצורך בדיקת מבנה שבוע העבודה והשלמת שעות ההוראה בהתאם לאחוז המשרה,
+    ניתן להיעזר בטבלת <strong>„אופק חדש – היקף משרה – טבלת שבוע עבודה בבי״ס יסודי, כולל שעות גיל”</strong>
+    שפורסמה באתר הסתדרות המורים.</p>
+
+    <div class="notice">
+      <strong>חשוב:</strong> הטבלה של הסתדרות המורים משמשת כלי עזר בלבד.
+      מבנה שבוע העבודה משתנה גם בהתאם לגיל ולנתוני ההעסקה.
+      <strong>יש לוודא מול כוח אדם בהוראה את אחוז המשרה ואת מספר השעות המחייבים בפועל לכל עובד/ת הוראה.</strong>
+    </div>
+
+    <div class="source-box">
+      <p style="margin-top:0;"><strong>מקור:</strong> הסתדרות המורים – טבלת מבנה שבוע עבודה בבית ספר יסודי.</p>
+      <p>
+        <a href="https://www.itu.org.il/wp-content/uploads/2020/07/%D7%98%D7%91%D7%9C%D7%AA-%D7%9E%D7%91%D7%A0%D7%94-%D7%A9%D7%A2-%D7%99%D7%A1%D7%95%D7%93%D7%99-.pdf"
+           target="_blank" rel="noopener"
+           style="display:inline-block;background:#1f5f99;color:white;text-decoration:none;padding:11px 16px;border-radius:12px;font-weight:700;">
+          פתיחת הטבלה באתר הסתדרות המורים ←
+        </a>
+      </p>
+      <iframe
+        class="source-frame"
+        title="טבלת מבנה שבוע עבודה – הסתדרות המורים"
+        src="https://www.itu.org.il/wp-content/uploads/2020/07/%D7%98%D7%91%D7%9C%D7%AA-%D7%9E%D7%91%D7%A0%D7%94-%D7%A9%D7%A2-%D7%99%D7%A1%D7%95%D7%93%D7%99-.pdf#view=FitH">
+      </iframe>
+      <p style="font-size:13px;color:#6c7a89;margin-bottom:0;">
+        אם הטבלה אינה נטענת בתוך האפליקציה, ניתן לפתוח אותה באמצעות הכפתור שמעל.
+      </p>
+    </div>
+
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="changes" class="panel">
+    <h2>פיצול / שינוי יום הדרכה</h2>
+    <h3>פיצול יום הדרכה</h3>
+    <p>פיצול יום הדרכה יתאפשר <strong>ליומיים</strong>, בשיבוץ באחת משתי האפשרויות:</p>
+    <div class="steps">
+      <div class="step"><strong>4 + 3 שעות</strong><span>4 שעות ביום אחד ו־3 שעות ביום נוסף.</span></div>
+      <div class="step"><strong>2 + 5 שעות</strong><span>2 שעות ביום אחד ו־5 שעות ביום נוסף.</span></div>
+    </div>
+    <div class="notice"><strong>חשוב:</strong> הפיצול דורש אישור בהתאם לנוהל. סך שעות העבודה בהוראה ובהדרכה ביום לא יעלה על 9 שעות.</div>
+    <h3>שינוי יום הדרכה</h3>
+    <ul>
+      <li><strong>שינוי קבוע</strong> של יום ההדרכה ו/או אזור ההדרכה מחייב הנפקת כתב מינוי חדש.</li>
+      <li><strong>שינוי חד־פעמי</strong> דורש בקשה מנומקת מראש באמצעות הממונה הישיר ליחידת ההדרכה.</li>
+    </ul>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="report" class="panel">
+    <h2>דוח עבודה חודשי</h2>
+    <p>הדיווח נעשה במערכת הדיגיטלית של משרד החינוך.</p>
+    <p><a href="https://lgn.edu.gov.il/nidp/app/login?id=OTPOnly&sid=0&option=credential&sid=0" target="_blank" rel="noopener" style="display:inline-block;background:#1f5f99;color:white;text-decoration:none;padding:11px 16px;border-radius:12px;font-weight:700;">כניסה לדוח העבודה החודשי ←</a></p>
+
+    <h3>איך ממלאים?</h3>
+    <ol>
+      <li><strong>הזדהות:</strong> מזינים תעודת זהות ומספר טלפון, ולאחר מכן את קוד האימות שמתקבל.</li>
+      <li><strong>כניסה לדיווח:</strong> לוחצים „דיווח” ולאחר מכן „דיווח נסיעות”.</li>
+      <li><strong>איתור:</strong> לוחצים על „איתור” כדי לפתוח את ימי ההדרכה בחודש.</li>
+      <li><strong>מילוי:</strong> ממלאים את פרטי ימי ההדרכה שכבר התקיימו.</li>
+      <li><strong>שמירה:</strong> במהלך החודש שומרים כטיוטה.</li>
+      <li><strong>שליחה:</strong> בסוף החודש, לאחר השלמת כל הדיווח, שולחים לאישור.</li>
+    </ol>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0;">
+      <figure style="margin:0;background:#f8fbfe;border:1px solid #dfe8f0;border-radius:15px;padding:9px;">
+        <img src="report_menu_annotated.png" style="width:100%;display:block;border-radius:9px;" alt="דיווח נסיעות">
+        <figcaption style="font-size:13px;color:#6c7a89;margin-top:7px;">„דיווח” → „דיווח נסיעות”.</figcaption>
+      </figure>
+      <figure style="margin:0;background:#f8fbfe;border:1px solid #dfe8f0;border-radius:15px;padding:9px;">
+        <img src="report_locate_annotated.png" style="width:100%;display:block;border-radius:9px;" alt="איתור">
+        <figcaption style="font-size:13px;color:#6c7a89;margin-top:7px;">לחיצה על „איתור”.</figcaption>
+      </figure>
+      <figure style="margin:0;background:#f8fbfe;border:1px solid #dfe8f0;border-radius:15px;padding:9px;">
+        <img src="report_fields_annotated.png" style="width:100%;display:block;border-radius:9px;" alt="מילוי יום הדרכה">
+        <figcaption style="font-size:13px;color:#6c7a89;margin-top:7px;">מילוי פרטי הפעילות של יום שכבר התקיים.</figcaption>
+      </figure>
+    </div>
+
+    <div class="notice"><strong>חשוב:</strong> לא ניתן למלא תאריכים עתידיים.</div>
+    <div class="notice" style="background:#eef9f2;border-color:#cce7d3;"><strong>במהלך החודש:</strong> שומרים כטיוטה. בסוף החודש שולחים את הדוח לאישור.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="travel" class="panel">
+    <h2>נסיעות ואש״ל</h2>
+    <p>הדיווח נעשה במערכת הדיגיטלית יחד עם דוח העבודה החודשי.</p>
+    <h3>תנאי זכאות לאש״ל – לפי החוזר</h3>
+    <ul>
+      <li>סוג משרת ההדרכה: מדריך מרכז ארצי או מדריך מרכז מחוזי.</li>
+      <li>4 שעות הדרכה לפחות.</li>
+      <li>לא משולם עבור הדרכה במשרדי החינוך, מרכזי פסג״ה, מרכזי הדרכה, השתלמויות וסמינרים.</li>
+      <li>הדרכה במרחק 10 ק״מ ומעלה מיחידת ההדרכה (המחוז) ומהרשות שבה מתגורר המדריך.</li>
+    </ul>
+    <p>המערכת תאפשר דיווח בקשת אש״ל רק למי שמוגדר זכאי, אך אינה מגישה את הבקשה אוטומטית.</p>
+    <div class="source">מקור: חוזר תשפ״ז, עמ' 18.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="vacation" class="panel">
+    <h2>חופשות מדריכים</h2>
+
+    <div class="notice" style="font-size:17px;">
+      <strong>חשוב:</strong> הנתונים המוצגים במסך זה מחושבים לפי <strong>4 ימי הדרכה</strong>.
+      מספר ימי החופשה בפועל מותאם באופן יחסי <strong>להיקף משרת ההדרכה של כל מדריך/ה</strong>.
+    </div>
+
+    <h3>חופשה שנתית</h3>
+    <div class="table-wrap"><table>
+      <tr><th>רכיב</th><th>הכלל</th></tr>
+      <tr><td>חופשה שנתית</td><td>26 ימי חופשה בשנה בהיקף של 4 ימי הדרכה, ובהתאמה יחסית להיקף משרת ההדרכה.</td></tr>
+      <tr><td>חופשות חגים</td><td>10 ימי חופשה בחגים, בהתאם לפירוט בכתב המינוי ובהתאמה להיקף המשרה.</td></tr>
+      <tr><td>מועד ניצול</td><td>יש לנצל את ימי החופשה עד 31 באוגוסט.</td></tr>
+      <tr><td>צבירת חופשה</td><td>ימי חופשה שלא נוצלו אינם נצברים לשנה הבאה.</td></tr>
+    </table></div>
+
+    <h3>מדריך מוסדי – מתי ניתן לנצל חופשה?</h3>
+    <p><strong>מדריך מוסדי אינו רשאי לנצל יום חופשה במהלך שנת הלימודים ביום שבו הוא עובד בבית הספר.</strong></p>
+    <p>ניתן לנצל יום חופשה במהלך <strong>חופשות בתי הספר</strong>, כאשר החופשה חלה ביום ההדרכה,
+    על חשבון יום הדרכה – ולהשלים את יום ההדרכה במהלך החופש הגדול.
+    לדוגמה: <strong>חנוכה, חול המועד סוכות וכדומה.</strong></p>
+
+    <h3>10 ימי החופשה בחגים</h3>
+    <p>ימי החופשה בחגים המפורטים בכתב המינוי כוללים:</p>
+
+    <div class="holiday-grid">
+      <div class="holiday-card"><div class="holiday-icon">🍎</div><strong>ערב ראש השנה</strong></div>
+      <div class="holiday-card"><div class="holiday-icon">🕊️</div><strong>ערב יום הכיפורים</strong></div>
+      <div class="holiday-card"><div class="holiday-icon">🌿</div><strong>ערב סוכות</strong></div>
+      <div class="holiday-card"><div class="holiday-icon">🍷</div><strong>ערב פסח</strong></div>
+      <div class="holiday-card"><div class="holiday-icon">📅</div><strong>חול המועד פסח</strong><span style="font-size:13px;color:#6c7a89;">כל ימי חול המועד</span></div>
+      <div class="holiday-card"><div class="holiday-icon">🌾</div><strong>ערב שבועות</strong></div>
+    </div>
+
+    <h3>איך בודקים כמה ימי חופשה נשארו?</h3>
+    <p>במערכת <strong>דיווח היעדרויות</strong> מוצגת יתרת ימי החופשה בהדרכה בהתאם להיקף המשרה.</p>
+
+    <figure style="max-width:760px;margin:16px auto 0;background:#f8fbfe;border:1px solid #dfe8f0;border-radius:15px;padding:10px;">
+      <img src="vacation_balance_annotated.png" alt="יתרת ימי חופשה בהדרכה במערכת דיווח היעדרויות" style="width:100%;display:block;border-radius:9px;">
+      <figcaption style="font-size:13px;color:#6c7a89;margin-top:7px;text-align:center;">המסגרת והחץ מסמנים היכן מופיעה יתרת ימי החופשה בהדרכה.</figcaption>
+    </figure>
+
+    <div class="notice"><strong>לתשומת לב:</strong> במהלך החופש הגדול יש להשלים את ימי ההדרכה הנדרשים בהתאם להיקף משרת ההדרכה.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="training" class="panel">
+    <h2>פיתוח מקצועי למדריכים</h2>
+    <div class="table-wrap"><table>
+      <tr><th>קבוצת מדריכים</th><th>חובה</th></tr>
+      <tr><td>מדריכים חדשים</td><td>60 שעות בשנתיים הראשונות – 30 שעות בכל שנה – בהשתלמויות ייעודיות של כישורים ומיומנויות הדרכה.</td></tr>
+      <tr><td>מדריכים ותיקים (מהשנה השלישית ואילך)</td><td>224 שעות לאורך 5 שנים, מתוכן 60 שעות מוכרות בכישורים ומיומנויות הדרכה.</td></tr>
+    </table></div>
+    <p>החל מתשפ״ח ייקלטו להדרכה רק מדריכים שעברו הכשרה טרום־תפקידית. בנוסף, החל מתשפ״ז על כלל המדריכים להשתתף פעמיים בכנסים ארציים שיתמקדו בכישורים ומיומנויות הדרכה.</p>
+    <div class="source">מקור: חוזר תשפ״ז, עמ' 9–10.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="questionnaire" class="panel">
+    <h2>שאלון מועמד להדרכה</h2>
+    <p>השאלון ממולא לפני הכניסה לתפקיד. הכניסה אליו מתבצעת דרך פורטל עובדי הוראה לאחר הזדהות.</p>
+
+    <h3>איך נכנסים?</h3>
+    <ol>
+      <li>נכנסים ל<strong>פורטל עובדי הוראה</strong> ומזדהים.</li>
+      <li>בוחרים <strong>„מרחב מנהלי”</strong>.</li>
+      <li>בתפריט שנפתח בוחרים <strong>„מינוי לתפקידי הדרכה”</strong>.</li>
+      <li>בוחרים את שנת הלימודים הרלוונטית.</li>
+      <li>לוחצים על <strong>„כניסה לשאלון מועמד להדרכה”</strong>.</li>
+    </ol>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0;">
+      <figure style="margin:0;background:#f8fbfe;border:1px solid #dfe8f0;border-radius:15px;padding:9px;">
+        <img src="candidate_menu_annotated.png" style="width:100%;display:block;border-radius:9px;" alt="מרחב מנהלי ומינוי לתפקידי הדרכה">
+        <figcaption style="font-size:13px;color:#6c7a89;margin-top:7px;">החצים מסמנים: „מרחב מנהלי” → „מינוי לתפקידי הדרכה”.</figcaption>
+      </figure>
+      <figure style="margin:0;background:#f8fbfe;border:1px solid #dfe8f0;border-radius:15px;padding:9px;">
+        <img src="candidate_questionnaire_annotated.png" style="width:100%;display:block;border-radius:9px;" alt="כניסה לשאלון מועמד">
+        <figcaption style="font-size:13px;color:#6c7a89;margin-top:7px;">החץ מסמן „כניסה לשאלון מועמד להדרכה”.</figcaption>
+      </figure>
+    </div>
+
+    <h3>מה חשוב למלא ולצרף?</h3>
+    <ul>
+      <li>עבודה בהוראה בבעלות/מוסד מוכר שאינו רשמי – יש לדווח בשאלון.</li>
+      <li>עבודה פרטית/נוספת שאינה במוסד חינוכי – יש לצרף אישור מתאים לגבי היעדר ניגוד עניינים.</li>
+      <li>מדריך חדש מצרף אישור נתוני העסקה מתחום כוח אדם במחוז וכן את הטפסים הנדרשים.</li>
+      <li>עבודה במכללה להכשרת עובדי הוראה או באוניברסיטה – יש לצרף אישור העסקה.</li>
+      <li>שינוי בימי ההדרכה ו/או במוסדות מחייב עדכון בהתאם לנוהל.</li>
+    </ul>
+
+    <h3>מה קורה לאחר השליחה?</h3>
+    <div class="steps">
+      <div class="step"><strong>1. בדיקת תנאי סף</strong><span>הנתונים נבדקים בהתאם לדרישות.</span></div>
+      <div class="step"><strong>2. שיגור השאלון</strong><span>השאלון מועבר להמשך טיפול.</span></div>
+      <div class="step"><strong>3. אישור הממונה</strong><span>עובר לאישור הממונה והגורמים הנדרשים.</span></div>
+      <div class="step"><strong>4. קליטה במשרד</strong><span>לאחר השלמת האישורים מתבצע המשך הטיפול.</span></div>
+      <div class="step"><strong>5. כתב מינוי</strong><span>לאחר השלמת התהליך מתקבל כתב המינוי.</span></div>
+    </div>
+
+    <div class="notice"><strong>חשוב:</strong> אין להתחיל בעבודת ההדרכה לפני קבלת כתב מינוי.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+
+  <section id="faq" class="panel">
+    <h2>שאלות נפוצות</h2>
+    <h3>האם מנהל בית ספר יכול להיות מדריך?</h3>
+    <p>לא. החוזר קובע שמנהל בית ספר אינו רשאי לכהן בתפקיד הדרכה.</p>
+    <h3>ומה לגבי סגן מנהל?</h3>
+    <p>סגן מנהל ראשון באופק חדש אינו רשאי לכהן בתפקיד הדרכה. סגן שאינו באופק חדש או סגן שני, שלישי ואילך באופק חדש רשאי לעסוק בהדרכה בהיקף של יום אחד בלבד.</p>
+    <h3>מה קורה בשבתון?</h3>
+    <p>בשבתון מלא קיימת פטור מחובת הוראה בשנת השבתון. בשבתון חלקי אין פטור מחובת הוראה של שליש משרה לפחות.</p>
+    <h3>ומה לגבי חל״ת?</h3>
+    <p>עובד הוראה הנמצא בחל״ת בכל היקף שהוא לא יוכל לשמש מדריך ללא הוראה בהיקף של שליש משרה לפחות.</p>
+    <h3>האם ניתן לקיים השתלמות במסגרת יום ההדרכה?</h3>
+    <p>לא. חל איסור לקיים השתלמויות לעובדי הוראה במסגרת יום העבודה כמדריך, וכן חל איסור להשתלם במסגרת ימי ההדרכה, למעט השתלמות מדריכים בתקופת חופשה במוסדות החינוך.</p>
+    <div class="source">מקור: חוזר תשפ״ז, עמ' 8 ו־15.</div>
+    <button class="close" onclick="closePanels()">סגירה</button>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">רכזת הדרכה – רעות שפורקר</div>
+      <div class="footer-mail">דוא״ל: <a href="mailto:reutsha@mehad.education.gov.il">reutsha@mehad.education.gov.il</a></div>
+    </div>
+    <div>המדריך למדריך · מחוז דרום</div>
+  </div>
+</footer>
+
+<script>
+function openPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById(id);
+  p.classList.add('active');
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closePanels(){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+}
+function filterCards(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    const t=(c.dataset.search+" "+c.innerText).toLowerCase();
+    c.style.display=t.includes(q)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
